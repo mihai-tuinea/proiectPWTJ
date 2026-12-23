@@ -1,0 +1,26 @@
+services:
+  app:
+    image: maven:3.9-eclipse-temurin-21
+    command: sleep infinity
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: proiectpwtj
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    volumes:
+      - ..:/workspace
+      - maven-cache:/root/.m2
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: proiectpwtj
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+  maven-cache:
